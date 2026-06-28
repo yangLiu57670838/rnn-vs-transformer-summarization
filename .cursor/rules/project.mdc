@@ -1,0 +1,56 @@
+---
+description: RNN vs Transformer summarization project conventions
+alwaysApply: true
+---
+
+# RNN vs Transformer Summarization
+
+This repo compares **vanilla RNN (no attention)** vs **Transformer** for abstractive summarization on Hugging Face `abisee/cnn_dailymail` v3.0.0.
+
+## Goal
+
+Train both models fairly on the same data and prove Transformer wins on ROUGE-1/2/L.
+
+## Current status
+
+**Done:** data prep — `config.py`, `src/vocab.py`, `src/data.py`, `main.py prepare-data`.
+
+**Stubs only:** `src/train.py`, `src/evaluate.py`, `src/metrics.py`, `src/models/*`.
+
+## Key files
+
+- `config.py` — all hyperparameters (splits, lengths, model dims)
+- `main.py` — CLI (`prepare-data` implemented; train/eval later)
+- `src/data.py` — loads `article` → `highlights` pairs, builds DataLoaders
+- `src/vocab.py` — word-level tokenization and encoding
+- `src/models/rnn.py` — vanilla RNN encoder-decoder, no attention (stub)
+- `src/models/transformer.py` — encoder-decoder Transformer (stub)
+- `src/train.py` — shared training loop and checkpointing (stub)
+
+## Running (data prep)
+
+```bash
+pip install -r requirements.txt
+python main.py prepare-data                    # debug (1% splits)
+python main.py prepare-data --train-split "train[:10%]"
+```
+
+## Rules when editing
+
+1. Keep training identical between models (same vocab, splits, batch size, epochs).
+2. RNN baseline uses `nn.RNN` only — no LSTM/GRU, no attention mechanism.
+3. Tune capacity via `config.py` only — do not hardcode dims in model files.
+4. Checkpoints go to `outputs/<model_type>/best.pt`; never commit them.
+5. Use `train[:1%]` for local debug; `train[:10%]` (~28k articles) for final results.
+6. Evaluation metric is ROUGE (rouge-score package); report all three: ROUGE-1, ROUGE-2, ROUGE-L.
+7. Do not implement training/eval until data prep is verified — extend stubs in place.
+
+## Dataset fields
+
+- Input: `row["article"]`
+- Target: `row["highlights"]`
+
+## Adding features
+
+- New models: add under `src/models/`, register in `build_model()` in `src/train.py`.
+- New metrics: add to `src/metrics.py`, wire into `src/evaluate.py`.

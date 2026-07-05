@@ -61,12 +61,12 @@ Build a **production-ready, reproducible** pipeline that trains two seq2seq summ
 
 **Goal:** End-to-end train → checkpoint → generate on **test split only** (fast iteration).
 
-| Item | File | Deliverable |
-|------|------|-------------|
-| Vanilla RNN model | `src/models/rnn.py` | `RNNSummarizer`: encoder RNN → context vector → decoder RNN |
-| Transformer model | `src/models/transformer.py` | `TransformerSummarizer`: encoder-decoder with positional encoding |
-| Shared training loop | `src/train.py` | `build_model()`, `train_model()`, checkpointing to `outputs/<model>/best.pt` |
-| CLI commands | `main.py` | `train --model rnn\|transformer`, `run-all` (train both) |
+| Item | File | Status |
+|------|------|--------|
+| Vanilla RNN model | `src/models/rnn.py` | ✅ `RNNSummarizer`: encoder RNN → context vector → decoder RNN |
+| Transformer model | `src/models/transformer.py` | ✅ `TransformerSummarizer`: encoder-decoder with positional encoding |
+| Shared training loop | `src/train.py` | 🔲 `build_model()`, `train_model()`, checkpointing to `outputs/<model>/best.pt` |
+| CLI commands | `main.py` | 🔲 `train --model rnn\|transformer`, `run-all` (train both) |
 
 **Training rules:**
 - Teacher forcing during training; greedy decoding at eval.
@@ -208,8 +208,8 @@ src/
   evaluate.py                # Phase 2
   plotting.py                # Phase 3
   models/
-    rnn.py                   # Phase 1 — vanilla RNN, no attention
-    transformer.py           # Phase 1
+    rnn.py                   # ✅ vanilla RNN, no attention
+    transformer.py           # ✅ encoder-decoder Transformer
 outputs/                     # gitignored
   rnn/
     best.pt
@@ -281,10 +281,10 @@ python main.py compare && python main.py plot
 | Phase | Status |
 |-------|--------|
 | Phase 0 — Data prep | ✅ Complete |
-| Phase 1 — Models & training | 🔲 Not started |
+| Phase 1 — Models & training | 🟡 In progress (models ✅; train loop & CLI pending) |
 | Phase 2 — Metrics & comparison | 🔲 Not started |
 | Phase 3 — Plots | 🔲 Not started |
 | Phase 4 — Final scale-up run | 🔲 Not started |
 | Phase 5 — Article | 🔲 Not started |
 
-**Next action:** Implement `src/models/rnn.py` and `src/models/transformer.py`, then wire `src/train.py` and `main.py train`.
+**Next action:** Wire `src/train.py` (`build_model()`, `train_model()`, checkpointing) and add `main.py train` / `run-all` CLI commands.

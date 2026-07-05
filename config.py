@@ -7,9 +7,10 @@ from pathlib import Path
 @dataclass
 class Config:
     # Dataset (Hugging Face cnn_dailymail v3.0.0)
+    # Wrting: Why choose this summary dataset: 10% around 28,000 articles, balanced choice for traning purposes
     dataset_name: str = "abisee/cnn_dailymail"
     dataset_version: str = "3.0.0"
-    train_split: str = "train[:1%]"  # debug: 1%; final: train[:10%]
+    train_split: str = "train[:1%]"  # TODO:local quick debug: 1%; final: train[:10%]
     val_split: str = "validation[:1%]"
     test_split: str = "test[:1%]"
     src_field: str = "article"
@@ -22,8 +23,8 @@ class Config:
     max_vocab_size: int = 30000
 
     # Training
-    batch_size: int = 16
-    epochs: int = 5
+    batch_size: int = 8 # TODO:local 8, Colab A100 will change to 32
+    epochs: int = 5 # TODO:local quick debug: 5; final: 10 in Colab
     lr: float = 1e-3
     clip_grad: float = 1.0
     seed: int = 42

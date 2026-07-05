@@ -10,18 +10,20 @@ from typing import Iterable
 PAD, SOS, EOS, UNK = "<pad>", "<sos>", "<eos>", "<unk>"
 SPECIAL_TOKENS = [PAD, SOS, EOS, UNK]
 
-
+# TODO: consider clean data a bit more after training
 def tokenize(text: str) -> list[str]:
     """Lowercase and split on non-alphanumeric characters."""
     return re.findall(r"\w+|[.!?]", text.lower())
-
 
 class Vocab:
     """Bidirectional word ↔ index mapping with frequency filtering."""
 
     def __init__(self, min_freq: int = 2, max_size: int = 30000) -> None:
+        # only tokenize not rarely used words, rarely words will be replaced by <unk>
         self.min_freq = min_freq
+        # limit the size of the vocabulary to avoid memory issues
         self.max_size = max_size
+        # store two ways mapping between words and indices separately can keep both encode and decode O(1)
         self.itos: list[str] = list(SPECIAL_TOKENS)
         self.stoi: dict[str, int] = {t: i for i, t in enumerate(self.itos)}
 

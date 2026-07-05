@@ -51,7 +51,7 @@ def collate_batch(batch: list[tuple[list[int], list[int]]], pad_idx: int) -> dic
     tgt_tensor = pad_sequence([torch.tensor(t) for t in tgts], batch_first=True, padding_value=pad_idx)
     return {"src": src_tensor, "tgt": tgt_tensor}
 
-
+# hugging face split train/validate/test datasets separately
 def load_cnn_dailymail(cfg: Config) -> tuple[list[dict], list[dict], list[dict]]:
     """Download and return train/val/test splits from Hugging Face."""
     train_data = load_dataset(cfg.dataset_name, cfg.dataset_version, split=cfg.train_split)
@@ -59,14 +59,13 @@ def load_cnn_dailymail(cfg: Config) -> tuple[list[dict], list[dict], list[dict]]
     test_data = load_dataset(cfg.dataset_name, cfg.dataset_version, split=cfg.test_split)
     return list(train_data), list(val_data), list(test_data)
 
-
 def build_vocab(cfg: Config, train_rows: list[dict]) -> Vocab:
     """Build shared vocabulary from training articles and summaries."""
     vocab = Vocab(min_freq=cfg.min_freq, max_size=cfg.max_vocab_size)
+    # both input and output labels need to be tokenized
     texts = [row[cfg.src_field] for row in train_rows] + [row[cfg.tgt_field] for row in train_rows]
     vocab.build(texts)
     return vocab
-
 
 def make_dataloader(
     rows: list[dict],
@@ -87,14 +86,16 @@ def make_dataloader(
         dataset,
         batch_size=cfg.batch_size,
         shuffle=shuffle,
-        collate_fn=lambda b: collate_batch(b, vocab.pad_idx),
+        collate_fn=lambda b: collate_batch(b, vocab.pad_idx), # add padding to make each batch of the same length
     )
 
 
 def prepare_data(cfg: Config) -> tuple[Vocab, DataLoader, DataLoader, DataLoader]:
     """End-to-end: load splits, build vocab, return loaders."""
     train_rows, val_rows, test_rows = load_cnn_dailymail(cfg)
+    # build tokenizer on training data only, to prevent data leakage
     vocab = build_vocab(cfg, train_rows)
+    # create batch dataloader, only shuffle for training data
     train_loader = make_dataloader(train_rows, vocab, cfg, shuffle=True)
     val_loader = make_dataloader(val_rows, vocab, cfg, shuffle=False)
     test_loader = make_dataloader(test_rows, vocab, cfg, shuffle=False)

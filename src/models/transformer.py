@@ -2,33 +2,15 @@
 
 from __future__ import annotations
 
-import math
 from typing import TYPE_CHECKING
 
 import torch
 import torch.nn as nn
 
+from src.models.embedding import TransformerEmbedding
+
 if TYPE_CHECKING:
     from config import Config
-
-
-class PositionalEncoding(nn.Module):
-    """Sinusoidal positional encoding (batch-first)."""
-
-    def __init__(self, d_model: int, dropout: float, max_len: int = 5000) -> None:
-        super().__init__()
-        self.dropout = nn.Dropout(dropout)
-
-        position = torch.arange(max_len, dtype=torch.float).unsqueeze(1)
-        div_term = torch.exp(torch.arange(0, d_model, 2, dtype=torch.float) * (-math.log(10000.0) / d_model))
-        pe = torch.zeros(max_len, d_model)
-        pe[:, 0::2] = torch.sin(position * div_term)
-        pe[:, 1::2] = torch.cos(position * div_term)
-        self.register_buffer("pe", pe.unsqueeze(0))
-
-    def forward(self, x: torch.Tensor) -> torch.Tensor:
-        x = x + self.pe[:, : x.size(1)]
-        return self.dropout(x)
 
 
 class TransformerSummarizer(nn.Module):
@@ -37,10 +19,10 @@ class TransformerSummarizer(nn.Module):
     def __init__(self, cfg: Config, vocab_size: int, pad_idx: int) -> None:
         super().__init__()
         self.pad_idx = pad_idx
-        self.d_model = cfg.d_model
 
-        self.embedding = nn.Embedding(vocab_size, cfg.d_model, padding_idx=pad_idx)
-        self.pos_encoder = PositionalEncoding(cfg.d_model, cfg.transformer_dropout)
+        self.embedding = TransformerEmbedding(
+            vocab_size, cfg.d_model, pad_idx, cfg.transformer_dropout
+        )
 
         encoder_layer = nn.TransformerEncoderLayer(
             d_model=cfg.d_model,
@@ -61,7 +43,7 @@ class TransformerSummarizer(nn.Module):
         self.fc = nn.Linear(cfg.d_model, vocab_size)
 
     def _embed(self, tokens: torch.Tensor) -> torch.Tensor:
-        return self.pos_encoder(self.embedding(tokens) * math.sqrt(self.d_model))
+        return self.embedding(tokens)
 
     def forward(self, src: torch.Tensor, tgt: torch.Tensor) -> torch.Tensor:
         """Teacher-forced training step. Returns logits for tgt[:, 1:]."""

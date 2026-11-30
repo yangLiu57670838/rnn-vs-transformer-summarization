@@ -182,11 +182,47 @@ python main.py plot
    - Qualitative examples from `samples.jsonl`
 5. **Limitations** — word-level vocab, greedy decoding, compute budget
 6. **Conclusion** — recap metric wins + when an RNN might still suffice
+7. **AI acknowledgment** — short disclosure of any generative-AI use (see rules below)
+
+### AI acknowledgment rules (required for final report)
+
+Include a short **AI use** statement in the article (or a dedicated subsection / appendix). Check application or venue instructions first — some require declaring any AI use in research proposals and writing samples.
+
+#### 1. Spelling and grammar (optional but recommended)
+
+Most journal policies do not require disclosing basic spelling or grammar checks. For a PhD application or similar materials, still add one short sentence: it shows integrity and reduces risk if an AI-text detector flags the writing.
+
+**Example:**
+> Generative AI (ChatGPT) was used only for spelling and grammar correction. All ideas, analysis, and text are the author's own.
+
+#### 2. AI-generated images and figures — avoid
+
+| Figure type | Recommendation |
+|-------------|---------------|
+| Results and data plots (charts, tables, metrics) | ❌ Never AI-generated. Must come from code and data (matplotlib / seaborn via `src/plotting.py`). Research integrity issue. |
+| Architecture or method diagrams (pipeline, system design) | ✅ Draw yourself in draw.io, Excalidraw, TikZ, or Mermaid. AI help writing Mermaid/TikZ code is fine; you design the content. |
+| Decorative or illustrative images | ❌ Skip. Unprofessional in academic writing. |
+
+If an AI image is used anyway: label it clearly in the caption ("Generated with …") and mention it in the AI statement.
+
+#### 3. AI-assisted coding (vibe coding) — disclose and present well
+
+Using AI to write code is part of the research process — declare it. In AI/agents work, clear disclosure and verification are a strength:
+
+- Say what was yours vs the AI: e.g. "I designed the architecture and evaluation; implementation was AI-assisted."
+- Say how you checked it: tests, manual review, reproducible results.
+- Share the code on GitHub with a README and `requirements.txt` so reviewers can verify it works.
+- ⚠️ Understand every part — interviewers will ask why X was implemented a certain way, or what happens if…. Inability to explain your own code is the real risk, not the AI use.
+- Reflecting on where AI coding helped and where it failed is itself useful research content.
+
+**Example:**
+> Code was developed with AI assistance (Claude Code / GitHub Copilot). The author designed the system architecture, experiments, and evaluation; all generated code was reviewed, tested, and validated by the author. Source code is available at [GitHub URL].
 
 **Exit criteria:**
 - Article references every plot in Phase 3.
 - Every claim is backed by a number or figure from `outputs/`.
 - Includes at least 2 side-by-side qualitative examples.
+- Includes an AI acknowledgment covering spelling/grammar (if used), figures (none AI-generated for results), and any AI-assisted coding.
 
 ---
 

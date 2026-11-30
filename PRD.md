@@ -183,6 +183,59 @@ python main.py plot
 5. **Limitations** — word-level vocab, greedy decoding, compute budget
 6. **Conclusion** — recap metric wins + when an RNN might still suffice
 7. **AI acknowledgment** — short disclosure of any generative-AI use (see rules below)
+8. **Bibliography** — cited references at the end of the article (see below)
+
+### Bibliography (required at end of written documents)
+
+Every written deliverable (`docs/article.md`, reports, proposals) must end with a **Bibliography** (or **References**) section. Cite sources inline in the text (e.g. `(Vaswani et al., 2017)` or numbered `[1]`) and list full entries at the end in a consistent style (APA or ACL/BibTeX-style is fine).
+
+**Rules:**
+- Cite every claim that comes from prior work (architectures, dataset, metrics, related results).
+- Prefer primary papers over blog posts; include arXiv or ACL Anthology / DOI links when available.
+- Do **not** invent citations — verify titles, authors, and years (Google Scholar, ACL Anthology, Semantic Scholar, arXiv).
+- Aim for ~8–15 core references for the article; quality over quantity.
+
+#### Recommended starter references (relevant to this project)
+
+Research these on [Google Scholar](https://scholar.google.com), [ACL Anthology](https://aclanthology.org), or [arXiv](https://arxiv.org) and cite the ones you actually use. Priority order: **must-cite** first, then strongly recommended.
+
+| Priority | Paper | Why it matters here |
+|----------|-------|---------------------|
+| **Must** | Vaswani et al. (2017). *Attention Is All You Need*. NeurIPS. [arXiv:1706.03762](https://arxiv.org/abs/1706.03762) | Defines the Transformer; self-attention vs recurrence |
+| **Must** | Sutskever et al. (2014). *Sequence to Sequence Learning with Neural Networks*. NeurIPS. [arXiv:1409.3215](https://arxiv.org/abs/1409.3215) | Classic encoder–decoder with **fixed context vector** — the bottleneck your vanilla RNN inherits |
+| **Must** | Hermann et al. (2015). *Teaching Machines to Read and Comprehend*. NeurIPS. [arXiv:1506.03340](https://arxiv.org/abs/1506.03340) | Origin of the CNN/DailyMail article–highlight pairs |
+| **Must** | Nallapati et al. (2016). *Abstractive Text Summarization using Sequence-to-sequence RNNs and Beyond*. CoNLL. [arXiv:1602.06023](https://arxiv.org/abs/1602.06023) | Established CNN/DM as an abstractive summarization benchmark |
+| **Must** | Lin (2004). *ROUGE: A Package for Automatic Evaluation of Summaries*. ACL Workshop. [ACL Anthology](https://aclanthology.org/W04-1013/) | Defines ROUGE-1/2/L — your evaluation metric |
+| Strong | See et al. (2017). *Get To The Point: Summarization with Pointer-Generator Networks*. ACL. [arXiv:1704.04368](https://arxiv.org/abs/1704.04368) | Strong CNN/DM baseline; useful for discussing abstractive summarization limits |
+| Strong | Bahdanau et al. (2015). *Neural Machine Translation by Jointly Learning to Align and Translate*. ICLR. [arXiv:1409.0473](https://arxiv.org/abs/1409.0473) | Soft attention over encoder states — contrast with your **no-attention** RNN |
+| Strong | Cho et al. (2014). *Learning Phrase Representations using RNN Encoder–Decoder*. EMNLP. [arXiv:1406.1078](https://arxiv.org/abs/1406.1078) | Early seq2seq encoder–decoder formulation |
+| Optional | Rush et al. (2015). *A Neural Attention Model for Abstractive Sentence Summarization*. EMNLP. [arXiv:1509.00685](https://arxiv.org/abs/1509.00685) | Early neural abstractive summarization |
+| Optional | Shi et al. (2021). *Neural Abstractive Text Summarization with Sequence-to-Sequence Models*. ACM TIST. survey | Broader survey if you need related-work depth |
+| Optional | Lewis et al. (2020). *BART*; Raffel et al. (2020). *T5*; Zhang et al. (2020). *PEGASUS* | Modern pretrained summarizers — cite only in **limitations / future work** (out of scope for from-scratch training) |
+
+**Suggested Scholar search queries** (if you need more):
+- `abstractive summarization CNN DailyMail ROUGE`
+- `transformer vs RNN long-range dependencies sequence`
+- `encoder decoder fixed context vector bottleneck`
+- `neural text summarization survey`
+
+**Example bibliography entries (APA-style):**
+
+```
+Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N.,
+Kaiser, Ł., & Polosukhin, I. (2017). Attention is all you need. Advances in
+Neural Information Processing Systems, 30.
+
+Sutskever, I., Vinyals, O., & Le, Q. V. (2014). Sequence to sequence learning
+with neural networks. Advances in Neural Information Processing Systems, 27.
+
+Nallapati, R., Zhou, B., Gulcehre, C., & Xiang, B. (2016). Abstractive text
+summarization using sequence-to-sequence RNNs and beyond. Proceedings of
+CoNLL 2016.
+
+Lin, C.-Y. (2004). ROUGE: A package for automatic evaluation of summaries.
+Text Summarization Branches Out (ACL Workshop).
+```
 
 ### AI acknowledgment rules (required for final report)
 
@@ -223,6 +276,7 @@ Using AI to write code is part of the research process — declare it. In AI/age
 - Every claim is backed by a number or figure from `outputs/`.
 - Includes at least 2 side-by-side qualitative examples.
 - Includes an AI acknowledgment covering spelling/grammar (if used), figures (none AI-generated for results), and any AI-assisted coding.
+- Ends with a Bibliography; must-cite papers above are referenced where claims rely on them.
 
 ---
 
